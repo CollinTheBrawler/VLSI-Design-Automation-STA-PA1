@@ -1,0 +1,6 @@
+/parser
+/*.o
+/*.d
+/ckt_details.txt
+/delay_LUT.txt
+/slew_LUT.txt
