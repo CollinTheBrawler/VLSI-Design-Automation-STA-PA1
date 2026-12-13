@@ -1,7 +1,6 @@
 # VLSI-Design-Automation-STA-PA1
 EE 5301 - VLSI Design Automation I
 Programming Assignment 1: Static Timing Analysis (STA)
-University of Minnesota | Fall 2026
 
 1. PROJECT OVERVIEW
 -------------------
@@ -9,6 +8,12 @@ This project implements a simplified static timing analysis flow for
 ISC-format gate-level circuits using the Nonlinear Delay Model (NLDM).
 Phase 1 covers netlist and Liberty library parsing; Phase 2 covers
 circuit delay, gate slack, and critical path identification.
+
+For Phase 1 in short, our program generates three files:
+Command	                              Output
+./parser read_ckt c17.isc	         ckt_details.txt
+./parser read_nldm delays NLDM.lib	 delay_LUT.txt
+./parser read_nldm slews NLDM.lib	 slew_LUT.txt
 
 2. FILE DESCRIPTIONS
 --------------------
