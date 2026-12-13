@@ -55,6 +55,29 @@ Run `make test` with Python 3. The tests check the full c17 report, port and
 gate counts across the ten supplied circuits, feedback and repeated pins,
 all nine cells' capacitances, indexes and 882 timing values, and error handling.
 
+## Overall architecture
+               USER
+                 │
+                 ▼
+         Command-line input
+                 │
+                 ▼
+             main.cpp
+                 │
+        ┌────────┴────────┐
+        ▼                 ▼
+   circuit.cpp       library.cpp
+        │                 │
+        ▼                 ▼
+     .isc file         .lib file
+        │                 │
+        ▼                 ▼
+   Circuit graph      Timing tables
+        │                 │
+        ▼                 ├──────────────┐
+ ckt_details.txt          ▼              ▼
+                    delay_LUT.txt   slew_LUT.txt
+
 ## Phase 2 plan
 
 The future `./parser <circuit.isc>` command will write `ckt_traversal.txt`
